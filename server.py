@@ -4,6 +4,7 @@ import urllib.request
 url_git = "https://github.com/AlinaKorzhova/proects9/blob/developer/contacts.html"
 
 
+
 def get_html_from_repo(url: str) -> str:
     """Скачивает HTML-файл с удалённого репозитория и возвращает его как текст."""
     with urllib.request.urlopen(url) as response:
