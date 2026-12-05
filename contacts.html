@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Контакты</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- Сайдбар -->
+        <div class="col-3 d-flex flex-column min-vh-100 p-3 bg-black text-white">
+            <a href="home.html" class="btn btn-dark mb-2 w-100">Главная</a>
+            <a href="categories.html" class="btn btn-dark mb-2 w-100">Категории</a>
+            <a href="/orders" class="btn btn-dark mb-2 w-100">Заказы</a>
+            <a href="contacts.html" class="btn btn-dark mb-2 w-100">Контакты</a>
+
+        </div>
+
+
+        <!-- Контент -->
+        <div class="col-9 d-flex flex-column">
+
+            <!-- Заголовок -->
+            <div class="d-flex flex-column justify-content-center align-items-center"
+                 style="height: 20vh;">
+                <h1>Контакты</h1>
+            </div>
+            <!-- Форма для заполнения и описание  -->
+            <div class="row g-9">
+                <div class="col-5">
+                <div class="card text-bg-secondary">
+                    <div class="card-body">
+                        <form>
+                            <h5>Имя</h5>
+                            <div class="mb-3">
+                                <input type="text" class="form-control">
+                            </div>
+                            <h5>Почта</h5>
+                            <div class="mb-3">
+                                <input type="email" class="form-control">
+                            </div>
+                            <h5>Сообщение</h5>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="3"></textarea>
+                            </div>
+                            <a href="contacts.html" class="btn btn-primary w-100">Отправить</a>
+                        </form>
+                    </div>
+                </div>
+                </div>
+                <div class="col-5"> Наши контакты  </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+</body>
+</html>
