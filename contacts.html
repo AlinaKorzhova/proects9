@@ -19,7 +19,6 @@
 
         </div>
 
-
         <!-- Контент -->
         <div class="col-9 d-flex flex-column">
 
@@ -33,21 +32,24 @@
                 <div class="col-5">
                 <div class="card text-bg-secondary">
                     <div class="card-body">
-                        <form>
-                            <h5>Имя</h5>
-                            <div class="mb-3">
-                                <input type="text" class="form-control">
-                            </div>
-                            <h5>Почта</h5>
-                            <div class="mb-3">
-                                <input type="email" class="form-control">
-                            </div>
-                            <h5>Сообщение</h5>
-                            <div class="mb-3">
-                                <textarea class="form-control" rows="3"></textarea>
-                            </div>
-                            <a href="contacts.html" class="btn btn-primary w-100">Отправить</a>
-                        </form>
+                        <form method="post" action="/contacts/">
+    <label for="name" class="form-label">Имя</label>
+    <div class="mb-3">
+        <input type="text" id="name" name="name" class="form-control" required>
+    </div>
+
+    <label for="email" class="form-label">Почта</label>
+    <div class="mb-3">
+        <input type="email" id="email" name="email" class="form-control" required>
+    </div>
+
+    <label for="message" class="form-label">Сообщение</label>
+    <div class="mb-3">
+        <textarea id="message" name="message" class="form-control" rows="3" required></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Отправить</button>
+</form>
                     </div>
                 </div>
                 </div>
@@ -56,6 +58,9 @@
 
         </div>
     </div>
+    <footer class="text-center text-muted py-3">
+    © Skystore
+</footer>
 </div>
 </body>
 </html>
