@@ -1,49 +1,54 @@
-import socket
-import urllib.request
+import os
+from http.server import HTTPServer, SimpleHTTPRequestHandler
+from urllib.parse import parse_qs
 
-url_git = "https://github.com/AlinaKorzhova/proects9/blob/developer/contacts.html"
-
-
-
-def get_html_from_repo(url: str) -> str:
-    """Скачивает HTML-файл с удалённого репозитория и возвращает его как текст."""
-    with urllib.request.urlopen(url) as response:
-        return response.read().decode("utf-8")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+CONTACTS_FILE = os.path.join(BASE_DIR, "contacts.html")
 
 
-server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-server_socket.bind(("", 8000))
-server_socket.listen(5)
+class Handler(SimpleHTTPRequestHandler):
+    """Отдаёт страницу контактов и обрабатывает POST-форму."""
 
-print("Сервер запущен: http://localhost:8000")
-
-while True:
-    client_socket, address = server_socket.accept()
-
-    request = client_socket.recv(1024).decode("utf-8")
-    print(f"Запрос от {address}: {request.splitlines()[0] if request else 'пусто'}")
-
-    try:
-        html = get_html_from_repo(url_git)
+    def _send_html(self, html: str, status: int = 200) -> None:
         body = html.encode("utf-8")
-        response = (
-            "HTTP/1.1 200 OK\r\n"
-            "Content-Type: text/html; charset=utf-8\r\n"
-            f"Content-Length: {len(body)}\r\n"
-            "Connection: close\r\n"
-            "\r\n"
-        ).encode("utf-8") + body
-    except Exception as error:
-        print(f"Ошибка при загрузке страницы: {error}")
-        body = "<h1>500 Internal Server Error</h1>".encode("utf-8")
-        response = (
-            "HTTP/1.1 500 Internal Server Error\r\n"
-            "Content-Type: text/html; charset=utf-8\r\n"
-            f"Content-Length: {len(body)}\r\n"
-            "Connection: close\r\n"
-            "\r\n"
-        ).encode("utf-8") + body
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
-    client_socket.sendall(response)
-    client_socket.close()
+    def do_GET(self) -> None:
+        if self.path in ("/", "/contacts", "/contacts/"):
+            try:
+                with open(CONTACTS_FILE, encoding="utf-8") as file:
+                    html = file.read()
+            except OSError as error:
+                print(f"Ошибка чтения contacts.html: {error}")
+                self._send_html("<h1>500 Internal Server Error</h1>", 500)
+                return
+            self._send_html(html)
+            return
+
+        # Остальные файлы (css/bootstrap.min.css и другие страницы)
+        # отдаёт стандартный обработчик.
+        super().do_GET()
+
+    def do_POST(self) -> None:
+        if self.path not in ("/contacts", "/contacts/"):
+            self._send_html("<h1>404 Not Found</h1>", 404)
+            return
+
+        length = int(self.headers.get("Content-Length", 0))
+        raw_body = self.rfile.read(length).decode("utf-8")
+        form_data = parse_qs(raw_body)
+
+        print("POST /contacts:", form_data, flush=True)
+
+        with open(CONTACTS_FILE, encoding="utf-8") as file:
+            self._send_html(file.read())
+
+
+if __name__ == "__main__":
+    server = HTTPServer(("0.0.0.0", 8000), Handler)
+    print("Сервер запущен: http://localhost:8000/contacts")
+    server.serve_forever()
